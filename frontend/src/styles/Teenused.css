@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* Layout - fixed viewport height for desktop */
+.services-page {
+  flex: 1;
+  background: var(--color-bg);
+  text-align: center;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 160px); /* accounts for navbar + footer */
+  box-sizing: border-box;
+}
+
+.services-page h2 {
+  font-family: Poppins, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.services-subtext {
+  color: var(--color-muted);
+  font-size: 15px;
+  margin-bottom: 50px;
+}
+
+.service-card-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Individual cards */
+.service-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  width: 300px;
+  padding: 25px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.service-box:hover {
+  transform: translateY(-5px);
+}
+
+.service-box img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 15px;
+}
+
+.service-box h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.service-box p {
+  font-size: 14px;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.service-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+
+.service-box ul li {
+  font-size: 14px;
+  color: var(--color-text);
+  margin-bottom: 5px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.service-box ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #f27c00;
+  font-size: 14px;
+}
+
+.price {
+  font-weight: 600;
+  color: #f27c00;
+  margin-top: auto;
+}
+
+/* Responsive for mobile */
+@media (max-width: 900px) {
+  .services-page {
+    min-height: auto;
+    padding: 60px 16px 120px;
+  }
+  .service-card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}

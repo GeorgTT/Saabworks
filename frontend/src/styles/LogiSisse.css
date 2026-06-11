@@ -1,0 +1,127 @@
+.login-container {
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  color: var(--color-text);
+}
+
+.login-container h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.login-input,
+.login-container input.login-input[type="email"],
+.login-container input.login-input[type="password"],
+.login-container input.login-input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.login-input:focus {
+  border-color: rgba(242, 124, 0, 0.9);
+  background: rgba(242, 124, 0, 0.06);
+  outline: none;
+  box-shadow: none;
+}
+
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:focus,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-text);
+  box-shadow: 0 0 0px 1000px var(--color-surface) inset !important;
+  border-color: var(--color-border) !important;
+}
+
+
+.login-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #f27c00;
+  border-radius: 6px;
+  background-color: #f27c00;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+  background-color: #d96b00;
+}
+
+/* spacing when two buttons are stacked */
+.login-btn.secondary {
+    margin-top: 10px;
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+}
+
+.login-btn.secondary:hover {
+    background-color: rgba(209, 137, 65, 0.3);
+    color: #fff;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 14px;
+  margin: 6px 0 2px;
+  justify-content: flex-start;
+}
+
+.remember-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+}
+
+.forgot-password-btn {
+    background: none;
+    border: none;
+    color: #f27c00;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.forgot-password-btn:hover {
+  color: #d96b00;
+}
+
+.form-message {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.form-message.error {
+  color: #ff2d2d;
+  font-weight: 600;
+}

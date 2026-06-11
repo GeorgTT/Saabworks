@@ -1,0 +1,417 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-muted: #6a6a6a;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-accent: #f27c00;
+}
+
+.theme-dark {
+  --color-bg: #050505;
+  --color-surface: #101010;
+  --color-text: #f0f0f0;
+  --color-muted: #9b9b9b;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #ff9b2d;
+}
+
+.theme-light {
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-muted: #6a6a6a;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-accent: #f27c00;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+input,
+textarea,
+select {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+button {
+  color: var(--color-text);
+}
+
+.theme-dark input[type="date"],
+.theme-dark input[type="time"] {
+  color-scheme: dark;
+}
+
+.theme-dark input[type="date"]::-webkit-calendar-picker-indicator,
+.theme-dark input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.theme-dark button,
+.theme-dark .admin-sidebar-quick,
+.theme-dark .modal-content button {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.surface,
+.navbar,
+.footer,
+.booking-container,
+.login-container,
+.register-container,
+.booking-card,
+.message-item,
+.modal-content,
+.blocked-times-list div,
+.admin-calendar,
+.admin-right-panel,
+.messages-list .message-item,
+.mobile-menu,
+.auto-login-banner {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Navbar always visible at top */
+.navbar {
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 130;
+}
+
+/* ensure inner navbar content can space logo, links and the mobile button */
+.navbar-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Content takes up middle space */
+.content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Avaleht scrolls; other pages do not */
+.content > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Add this class ONLY to Avaleht container */
+.scrollable {
+  overflow-y: auto;
+}
+
+
+/* ===== NAVBAR LINKS ===== */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+  .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-link:active,
+  .nav-link:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-link,
+  .nav-link.special {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .nav-link.special:active,
+  .nav-link.special:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--color-accent);
+  }
+
+  .nav-link.active {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+  }
+.nav-link.special {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.nav-link.special:hover {
+  background: rgba(242, 124, 0, 0.15);
+  color: var(--color-accent);
+}
+
+.nav-link.special.active {
+  background: var(--color-accent);
+  color: #fff;
+}
+.theme-toggle {
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: #f27c00;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #d96b00;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  background: #0b0b0b;
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px 80px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #ccc;
+}
+
+.hero .btn-primary {
+  margin-top: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .footer {
+    padding: 30px 10px;
+  }
+}
+
+/* ===== MOBILE HAMBURGER & SLIDING MENU ===== */
+.menu-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: none; /* shown via media query */
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.auto-login-banner {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #111;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 120;
+    opacity: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  }
+
+.auto-login-banner.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.auto-login-banner.hide {
+  transform: translate(-50%, -20px);
+  opacity: 0;
+}
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 90;
+}
+
+.mobile-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 12px; /* small gap from top */
+  right: 12px; /* small gap from right */
+  height: auto;
+  width: 320px;
+  max-width: 88%;
+  max-height: calc(100% - 24px); /* prevents reaching bottom */
+  background: var(--color-surface);
+  box-shadow: -12px 0 30px rgba(0, 0, 0, 0.12);
+  transform: translateX(110%);
+  transition: transform 0.28s cubic-bezier(.2,.9,.3,1);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-y: auto; /* scroll internally if content is long */
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-close {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mobile-nav-links {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-menu .nav-link {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  /* hide desktop links, show menu button */
+  .nav-links {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+}
+
+.theme-dark .login-container,
+.theme-dark .register-container,
+.theme-dark .booking-container,
+.theme-dark .booking-card,
+.theme-dark .message-item,
+.theme-dark .modal-content,
+.theme-dark .admin-calendar,
+.theme-dark .admin-right-panel,
+.theme-dark .mobile-menu,
+.theme-dark .footer,
+.theme-dark .blocked-times-list div {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}

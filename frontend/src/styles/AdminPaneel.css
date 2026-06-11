@@ -1,0 +1,710 @@
+/* Admin Panel Container */
+.admin-shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    padding: 20px 40px;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+    transition: background 0.2s;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.admin-shell.bookings,
+.admin-shell.messages,
+.admin-shell.blockedTimes {
+    background: var(--color-bg);
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: var(--color-surface);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+}
+
+.admin-sidebar-header h2 {
+    margin: 0;
+}
+
+.admin-sidebar-header p {
+    margin-top: 4px;
+    color: #666;
+    font-size: 14px;
+}
+
+.admin-nav {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-nav-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.admin-nav-btn:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.admin-nav-btn.active {
+    background: var(--color-accent);
+    color: #0b0b0b;
+    box-shadow: 0 10px 20px rgba(32, 121, 255, 0.2);
+}
+
+.admin-nav-icon {
+    font-size: 18px;
+}
+
+.admin-nav-text small {
+    display: block;
+    color: inherit;
+    opacity: 0.8;
+    font-size: 12px;
+}
+
+.admin-sidebar-foot {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-sidebar-quick {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    background: rgba(255,255,255,0.08);
+    color: var(--color-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-sidebar-quick.ghost {
+    background: rgba(255,255,255,0.05);
+    color: var(--color-accent);
+}
+
+.admin-main {
+    width: 100%;
+    display: flex;
+}
+
+.admin-main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    background: var(--color-surface);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+}
+
+.admin-bookings-grid {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    max-width: 1100px;
+}
+
+.admin-content-card {
+    background: var(--color-surface);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Blocked times */
+.blocked-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+.blocked-form-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.blocked-form-field {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.blocked-date-input {
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.blocked-add-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: #0b0b0b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.blocked-add-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(242, 124, 0, 0.25);
+}
+
+.blocked-pill-row {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.blocked-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 13px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.blocked-pill.active {
+    border-color: var(--color-accent);
+    background: rgba(242, 124, 0, 0.18);
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.blocked-slots {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.blocked-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 8px;
+}
+
+.blocked-slot {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.blocked-slot.active {
+    border-color: var(--color-accent);
+    background: rgba(242, 124, 0, 0.22);
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.blocked-times-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.blocked-entry {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.blocked-entry-info {
+    color: var(--color-text);
+}
+
+.blocked-remove-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 107, 0.5);
+    background: rgba(255, 92, 92, 0.16);
+    color: #ff6b6b;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.blocked-remove-btn:hover {
+    background: rgba(255, 92, 92, 0.24);
+    border-color: rgba(255, 107, 107, 0.7);
+}
+
+/* Calendar Section */
+.admin-calendar {
+    width: 420px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.calendar-header button {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.calendar-header button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.calendar-header-title {
+    font-weight: 600;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.calendar-note {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.calendar-day-header {
+    font-weight: 700;
+}
+
+.calendar-cell {
+    position: relative;
+}
+
+.calendar-day-button {
+    width: 100%;
+    padding: 8px;
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+
+.calendar-day-button.out-of-month {
+    background-color: rgba(255,255,255,0.05);
+}
+
+.calendar-day-button.in-month {
+    background-color: rgba(255,255,255,0.08);
+}
+
+.calendar-day-button.has-bookings {
+    background-color: rgba(0, 163, 57, 0.25);
+}
+
+.calendar-day-button.has-bookings .calendar-day-number {
+    color: #fff;
+}
+
+.calendar-day-button.has-bookings .calendar-booking-count {
+    background: rgba(255, 255, 255, 0.95);
+    color: #111;
+    font-weight: 700;
+}
+
+.calendar-day-button.selected {
+    background-color: var(--color-accent);
+    color: #111;
+}
+
+.calendar-day-number {
+    font-size: 12px;
+}
+
+.calendar-booking-count {
+    font-size: 11px;
+    margin-top: 4px;
+    background: #ffffffff;
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 12px;
+}
+
+/* Right Side Panel */
+.admin-right-panel {
+    flex: 1;
+}
+
+/* Modal Styles */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.modal-title {
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.modal-export-button {
+    margin-right: 8px;
+}
+
+/* Booking List */
+.bookings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-card {
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.booking-time-service {
+    font-size: inherit;
+}
+
+    /* Message item answered state */
+    .message-item.message-answered {
+        background: #f0fff0; /* slightly green-tinged */
+        border-color: #c8e6c9;
+        color: #073b07;
+    }
+
+.message-item .message-check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #dff6db;
+        color: #0a8b00;
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .message-item.message-answered .message-meta strong {
+        font-weight: 600;
+    }
+
+    .message-item.message-answered .message-actions button {
+        background: rgba(0, 163, 57, 0.15);
+        border-color: rgba(0, 163, 57, 0.3);
+    }
+
+.message-item .message-actions button {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.message-item .message-actions button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.message-item {
+    border: 1px solid var(--color-border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-surface);
+    gap: 12px;
+}
+
+.message-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.admin-sidebar-quick,
+.admin-sidebar-quick.ghost,
+.modal-actions button,
+.modal-export-button,
+.message-action-btn,
+.modal-content .modal-actions button,
+.blocked-add-btn,
+.blocked-remove-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.admin-sidebar-quick:hover,
+.modal-actions button:hover,
+.message-action-btn:hover,
+.blocked-add-btn:hover,
+.blocked-remove-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.modal-export-button {
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+.modal-content .modal-actions button {
+    border-radius: 8px;
+    margin-left: 8px;
+}
+
+.message-action-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    min-width: 96px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.message-action-btn:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: var(--color-accent);
+}
+
+.message-action-btn:disabled {
+    opacity: 0.65;
+    background: rgba(255,255,255,0.08);
+    border-color: var(--color-border);
+    cursor: not-allowed;
+}
+
+    /* Modal answered label/button */
+    .modal-content .answered-label {
+        background: #eafbe9;
+        border-color: #9fd79a;
+        color: #0a7a00;
+        cursor: default;
+    }
+
+    .modal-content .answered-label[disabled] {
+        opacity: 1;
+    }
+
+.booking-time-service strong {
+    font-weight: 600;
+}
+
+.booking-edit-inputs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.booking-edit-inputs input {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.booking-edit-inputs input[type="time"] {
+    font-family: monospace;
+}
+
+.booking-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.booking-actions button {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--color-text);
+}
+
+.booking-actions button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.booking-actions button:first-child {
+    margin-right: 6px;
+}
+
+.booking-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.booking-detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-detail-item strong {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.booking-detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Input Styles */
+input[type="time"],
+input[type="text"] {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Button Styles */
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #999;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-shell {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        margin: 0;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        position: static;
+    }
+
+    .admin-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .admin-nav-btn {
+        flex: 1 1 calc(50% - 10px);
+    }
+
+    .admin-main {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .admin-bookings-grid {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .admin-main-content {
+        max-width: 100%;
+    }
+
+    .admin-calendar {
+        width: 100%;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+
+    .booking-details {
+        grid-template-columns: 1fr;
+    }
+
+    div[style*="display: flex"] {
+        position: relative;
+        z-index: 1000;
+        pointer-events: auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+}
